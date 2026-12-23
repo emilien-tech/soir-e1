@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soirée du Nouvel An, billetterie</title>
+<meta name="claude:search" content="Billetterie pour la soirée du Nouvel An du 31 décembre 2026. On réserve une place à son nom, et un espace organisateur permet de voir et retirer les places. Style bleu nuit et doré.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><main id="accueil">
+<div class="haut"><button class="discret" id="ouvrir" type="button">Organisateur</button></div>
+<h1 id="titre">Soirée du Nouvel An</h1>
+<p class="date" id="quand">31 décembre 2026 à 21:00</p><p id="ou"></p>
+<div class="puces"><span id="compte"></span><span id="restant"></span><span>Entrée sur billet</span></div>
+<section class="carte" id="bloc" hidden><h2>Programme</h2><p id="prog"></p></section>
+<div id="f">
+<p id="tarif" class="date">Entrée gratuite</p>
+<input id="nom" placeholder="Prénom et nom" aria-label="Prénom et nom" autocomplete="name" required>
+<input id="email" type="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail" autocomplete="email" required>
+<p>Pour obtenir votre billet, une confirmation par e-mail est nécessaire. Le code vous est envoyé par « service.office241@gmail.com ».</p>
+<input id="code" inputmode="numeric" maxlength="4" placeholder="Code à 4 chiffres" aria-label="Code à 4 chiffres" hidden>
+<button id="go" type="button">Recevoir mon code</button></div>
+<section id="billet" hidden><div id="bnom"></div><div id="bquand"></div><div id="bou"></div><div id="qui"></div><p id="categorie">Entrée générale, 1 personne</p><div id="qr" style="width:192px;margin:auto;background:#fff;padding:16px;box-sizing:content-box"></div><p id="ref"></p></section>
+<section id="attente" hidden><p style="font:500 2rem 'Cormorant Garamond',serif;color:#e2c88f">Votre demande sera traitée prochainement</p><div id="payer" hidden><p id="montant"></p><p id="moyen" style="overflow-wrap:anywhere"></p><a id="lien" target="_blank" rel="noopener" style="color:#ffcf5c">Payer avec PayPal</a></div></section>
+<p id="msg" role="status"></p>
+<p style="font-size:.7rem;opacity:.5">Version 11</p>
+</main>
+<main id="orga" hidden><h1>Organisateur</h1>
+<div class="carte"><input id="mdp" type="password" placeholder="Mot de passe" aria-label="Mot de passe">
+<button id="oeil" type="button" class="discret">Afficher le mot de passe</button>
+<button id="voir" type="button">Se connecter</button>
+<p id="total" role="status"></p><button id="encore" type="button" class="discret" hidden>Réessayer</button></div>
+<section id="admin" class="carte" hidden><button id="scanner" type="button">📷 Scanner un billet</button><button id="monvip" type="button">★ Mon billet VIP</button>
+<p>En attente d’autorisation</p><ul id="demandes"></ul><p>Invités autorisés</p><ul id="liste"></ul><p id="titreR" hidden>Places retirées</p><ul id="retirees"></ul>
+<h2>Envoyer un e-mail</h2>
+<select id="groupe" aria-label="Destinataires"><option value="valide">Personnes avec une place</option><option value="attente">Personnes en attente</option><option value="tous">Les deux</option></select>
+<input id="sujet" placeholder="Objet" aria-label="Objet"><textarea id="texte" rows="5" placeholder="Votre message" aria-label="Message"></textarea><button id="envoyer" type="button">Envoyer</button><p id="envoi" role="status"></p>
+<h2>Réglages de l’événement</h2>
+<input id="enom" aria-label="Nom de l’événement" placeholder="Nom de l’événement"><input id="edate" type="datetime-local" aria-label="Date et heure"><input id="elieu" placeholder="Lieu" aria-label="Lieu"><textarea id="eprog" rows="4" placeholder="Programme (DJ, horaires…)" aria-label="Programme"></textarea><input id="ecap" type="number" min="1" placeholder="Nombre de places" aria-label="Nombre de places"><input id="eprix" placeholder="Prix (ex. 15 €), vide si gratuit" aria-label="Prix"><input id="epaie" placeholder="Lien PayPal.Me ou IBAN" aria-label="Paiement"><button id="sauver" type="button">Enregistrer</button><p id="ok" role="status"></p><button id="supprimer" type="button">Supprimer l’événement et toutes les places</button></section>
+<button id="quitter" type="button" class="discret">Retour à l’accueil</button></main>
+<main id="scan" hidden><h1>Contrôle</h1>
+<label style="display:block;background:#e2c88f;color:#0d1326;border-radius:6px;padding:1rem">📷 Photographier le QR code<input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
+<p id="resultat" role="status" style="font-size:1.6rem"></p>
+<button id="retour" type="button">Retour</button></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="script.js"></script>
+</body></html>
