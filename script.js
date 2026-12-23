@@ -1,5 +1,5 @@
 // Collez entre les guillemets votre lien Apps Script qui finit par /exec
-const API_URL="https://emilien-tech.github.io/soir-e1/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbzTfCd90-nwhZENZf1mByZuLOFxXndDlw7X9q9aGHNpoE4Y41VX8r0wManTUm0YOj-YNg/exec";
 window.onerror=m=>{document.getElementById("msg").textContent="Erreur : "+m};
 const $=id=>document.getElementById(id);
 const serveur=!!(window.google&&google.script)||!!API_URL;
